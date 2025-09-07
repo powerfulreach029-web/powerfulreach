@@ -1,0 +1,273 @@
+.header { 
+  display: flex;
+  justify-content: space-between;
+  align-items: center; /* aligne verticalement tout dans le header */
+  height: 50px;
+  background: linear-gradient(to right, #000 80%, #0a3a0a);
+  color: white;
+  padding: 0 20px;
+}
+
+.home-icon {
+  font-size: 1.2rem;
+  margin-right: 4px; /* réduit l’écart avec le nom du site */
+  text-decoration: none;
+  color: white;
+  display: flex;
+  align-items: center;
+  transition: transform 0.2s;
+}
+
+.home-icon:hover {
+  transform: scale(1.1);
+}
+
+.logo {
+  font-size: 1.2rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #4caf50;
+}
+
+.nav-links {
+  display: flex;
+  gap: 16px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: #4caf50;
+}
+
+/* Lien actif */
+.nav-links a.active {
+  color: #4caf50;
+  font-weight: 600;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-form {
+  display: flex;
+  align-items: center;
+}
+
+.search-form input {
+  padding: 4px 8px;
+  border-radius: 4px 0 0 4px;
+  border: none;
+  outline: none;
+  background: #333;
+  color: white;
+  font-size: 0.85rem;
+}
+
+.search-form input::placeholder {
+  color: #aaa;
+}
+
+.search-btn {
+  padding: 4px 8px;
+  border-radius: 0 4px 4px 0;
+  border: none;
+  background: #4caf50;
+  color: white;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: transform 0.2s;
+}
+
+.search-btn:hover {
+  transform: scale(1.1);
+}
+
+.btn {
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.8rem;
+}
+
+.btn.login {
+  background: white;
+  color: #4caf50;
+}
+
+.btn.signup {
+  background: #4caf50;
+  color: white;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+/* USER INFO */
+.user-info {
+  display: flex;
+  align-items: center; /* centre verticalement */
+  gap: 6px;
+}
+
+.user-name {
+  font-weight: bold;
+  color: white;
+  font-size: 0.85rem;
+}
+
+.user-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #4caf50;
+  color: white;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.btn.logout {
+  background: #00701a;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn.logout:hover {
+  background: #420000;
+}
+
+/* ====== MODAL ====== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.modal {
+  background: #2a2a2a;
+  padding: 28px;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  position: relative;
+}
+
+.modal h2 {
+  color: #4caf50;
+  margin-bottom: 16px;
+}
+
+.modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal input {
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+}
+
+.modal .btn {
+  margin-top: 10px;
+}
+
+.switch {
+  margin-top: 14px;
+  font-size: 0.9rem;
+}
+
+.switch .link {
+  color: #4caf50;
+  cursor: pointer;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  color: white;
+  cursor: pointer;
+}
+
+/* Dropdown utilisateur */
+.user-dropdown {
+  position: absolute;
+  top: 44px;
+  right: 0;
+  background: #2a2a2a;
+  border: 1px solid #4caf50;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  min-width: 140px;
+  padding: 8px 0;
+  gap: 4px;
+  z-index: 60;
+  animation: dropdown-appear 0.25s ease-out forwards;
+}
+
+.user-dropdown a,
+.user-dropdown button {
+  padding: 6px 14px;
+  text-align: left;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-weight: 500;
+  width: 100%;
+}
+
+.user-dropdown a:hover,
+.user-dropdown button:hover {
+  background: #4caf50;
+  color: white;
+}
+
+@keyframes dropdown-appear {
+  0% { opacity: 0; transform: translateY(-10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Animation modals */
+.scale-modal {
+  transform: scale(0.85);
+  opacity: 0;
+  animation: modal-appear 0.25s forwards;
+}
+
+@keyframes modal-appear {
+  to { transform: scale(1); opacity: 1; }
+}

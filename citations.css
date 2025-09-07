@@ -1,0 +1,224 @@
+.citations-container {
+  display: flex;
+  background: #1a1a1a;
+  color: white;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Partie gauche */
+.quotes-section {
+  flex: 2;
+  margin-right: 20px;
+}
+
+.author-title-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.author-title {
+  margin: 0 0 10px 0;
+}
+
+.reset-filter {
+  background: transparent;
+  border: 1px solid #4caf50;
+  color: #4caf50;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* carte citation */
+.quote-card {
+  background: #2a2a2a;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.quote-author-img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin-bottom: 10px;
+  object-fit: cover;
+}
+
+.quote-text {
+  font-size: 18px;
+  font-style: italic;
+  margin: 8px 0;
+}
+
+.quote-author {
+  font-weight: bold;
+  margin-top: 6px;
+}
+
+.quote-category {
+  font-size: 14px;
+  color: #aaa;
+}
+
+/* actions */
+.quote-actions {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.like-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: white;
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+
+.like-btn:hover {
+  background: rgba(255,255,255,0.03);
+}
+
+.like-btn[disabled] {
+  opacity: 0.85;
+  cursor: default;
+}
+
+/* svg heart */
+.heart {
+  color: white;
+  display: inline-block;
+}
+
+.heart path {
+  transition: fill 220ms ease, stroke 220ms ease;
+}
+
+/* when filled */
+.heart.filled path {
+  fill: #4caf50; /* vert rempli */
+  stroke: #4caf50;
+}
+
+/* like count */
+.like-count {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+/* autres boutons */
+.copy-btn,
+.share-btn {
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  background: #444;
+  color: white;
+  cursor: pointer;
+}
+
+.copy-btn:hover,
+.share-btn:hover {
+  background: #555;
+}
+
+/* pagination */
+.pagination {
+  margin-top: 20px;
+  display: flex;
+  gap: 8px;
+}
+
+/* droite : auteurs (affiche 5, sans scrollbar) */
+.authors-section {
+  flex: 1;
+  background: #2a2a2a;
+  padding: 16px;
+  border-radius: 10px;
+  overflow: visible; /* pas de scrollbar */
+  max-height: none;
+  position: relative; /* ✅ pour éviter tout recouvrement imprévu */
+  z-index: 1;         /* ✅ assure la cliquabilité si un overlay existe */
+}
+
+.author-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  user-select: none; /* ✅ confort de clic */
+}
+
+.author-card:hover {
+  background: #3a3a3a;
+}
+
+.author-card.active {
+  background: #27492a; /* léger vert foncé pour indiquer actif */
+}
+
+.author-img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.author-name {
+  font-weight: bold;
+  margin: 0;
+}
+
+.author-job {
+  font-size: 13px;
+  color: #ccc;
+  margin: 0;
+}
+
+.show-all {
+  margin-top: 15px;
+  text-align: center;
+}
+
+.show-all a {
+  color: #4caf50;
+  text-decoration: none;
+}
+.category-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.category-btn {
+  background: #444;
+  color: white;
+  border: none;
+  padding: 5px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.category-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(76, 175, 80, 0.2);
+}
+
+.category-btn.active {
+  background: #4caf50;
+}

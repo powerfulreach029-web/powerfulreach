@@ -1,0 +1,226 @@
+/* Container principal */
+.proverbes-container {
+  display: flex;
+  background: #1a1a1a;
+  color: white;
+  padding: 20px;
+  box-sizing: border-box;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* Barre de filtre catégorie */
+.filter-bar {
+  width: 100%;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.category-btn {
+  background: #2a2a2a;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.category-btn:hover {
+  background: #3a3a3a;
+}
+
+.category-btn.active {
+  background: #4caf50;
+  color: #fff;
+}
+
+/* Partie gauche : liste de proverbes */
+.proverbs-section {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Titre auteur filtré */
+.author-title-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.author-title {
+  margin: 0 0 10px 0;
+}
+
+.reset-filter {
+  background: transparent;
+  border: 1px solid #4caf50;
+  color: #4caf50;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Carte proverbe */
+.proverb-card {
+  background: #2a2a2a;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.proverb-author-img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+.proverb-text {
+  font-size: 18px;
+  font-style: italic;
+  margin: 0;
+}
+
+.proverb-author {
+  font-weight: bold;
+  margin-top: 4px;
+}
+
+.proverb-category {
+  font-size: 14px;
+  color: #aaa;
+}
+
+/* Actions boutons */
+.proverb-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.like-btn, .copy-btn, .share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  color: white;
+  background: #444;
+  transition: 0.2s;
+}
+
+.like-btn:hover, .copy-btn:hover, .share-btn:hover {
+  background: #555;
+}
+
+.like-btn[disabled] {
+  opacity: 0.85;
+  cursor: default;
+}
+
+/* Svg cœur */
+.heart {
+  display: inline-block;
+  color: white;
+}
+
+.heart path {
+  transition: fill 220ms ease, stroke 220ms ease;
+}
+
+.heart.filled path {
+  fill: #4caf50;
+  stroke: #4caf50;
+}
+
+.like-count {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+/* Partie droite : auteurs */
+.authors-section {
+  flex: 1;
+  background: #2a2a2a;
+  padding: 16px;
+  border-radius: 10px;
+  max-height: none;
+  overflow: visible;
+  position: relative;
+  z-index: 1;
+}
+
+.author-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.author-card:hover {
+  background: #3a3a3a;
+}
+
+.author-card.active {
+  background: #27492a;
+}
+
+.author-img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.author-name {
+  font-weight: bold;
+  margin: 0;
+}
+
+.author-job {
+  font-size: 13px;
+  color: #ccc;
+  margin: 0;
+}
+
+.show-all {
+  margin-top: 15px;
+  text-align: center;
+}
+
+.show-all a {
+  color: #4caf50;
+  text-decoration: none;
+}
+
+/* Petit message (copie, partage, like) */
+.small-msg {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  color: #4caf50;
+}
